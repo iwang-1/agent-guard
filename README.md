@@ -1,0 +1,14 @@
+# agent-guard
+
+Security analytics for AI agents and SaaS identities: indirect prompt-injection indicators, agent tool-misuse detection, and a dbt + DuckDB warehouse that ranks over-permissioned OAuth grants and risky non-human identities.
+
+- **Injection indicators (`injection.py`)** — regex rules for override/role-hijack instructions, tool directives, markdown-image exfiltration and hidden text, tagged with OWASP LLM Top 10 (2025) categories (LLM01/LLM02/LLM06); instruction rules correspond to MITRE ATLAS AML.T0051.
+- **Trace taint analysis (`trace.py`)** — flags an agent's egress tool call (`http_post`, `send_email`, ...) to a destination outside an allowlist; severity is *high* if untrusted content earlier in the trace matched an injection rule.
+- **Warehouse (`warehouse/`, dbt-duckdb)** — loads grants, API usage and principals into DuckDB; staging views join a scope-risk seed catalogue (Google/Microsoft/Salesforce scopes); marts: `overpermissioned_grants` (high-risk scopes never used / idle > 30 days) and `nhi_risk` (non-human identities: ownerless, stale > 90 days, total granted risk). dbt tests include a singular test that fails the build when a scope is missing from the catalogue.
+
+```
+python -m venv .venv && .venv/bin/pip install dbt-core dbt-duckdb duckdb pytest && .venv/bin/pytest    # 11 tests incl. a real `dbt build`
+```
+
+## Scope and limits
+Synthetic data and a hand-written scope catalogue (illustrative risk scores, not vendor-authoritative). Detection is rule-based and easy to evade — it is a triage signal, not a prompt-injection defence. No connection to any real SaaS tenant or live agent framework, no OAuth flows implemented here, no production use.

@@ -1,0 +1,12 @@
+scope,platform,risk_tier,risk_score,description
+https://www.googleapis.com/auth/drive,google,high,90,Full read/write access to all Drive files
+https://www.googleapis.com/auth/drive.readonly,google,medium,50,Read all Drive files
+https://www.googleapis.com/auth/drive.file,google,low,15,Only files the app created or opened
+https://mail.google.com/,google,critical,100,Full Gmail access including delete
+https://www.googleapis.com/auth/gmail.readonly,google,medium,55,Read all mail
+Mail.ReadWrite,microsoft,high,85,Read and write all mail
+Files.Read.All,microsoft,medium,55,Read all files the user can access
+User.Read,microsoft,low,5,Sign-in and read own profile
+full,salesforce,critical,100,Full access equal to the user
+api,salesforce,medium,45,Access REST APIs as the user
+refresh_token,salesforce,low,10,Offline access token

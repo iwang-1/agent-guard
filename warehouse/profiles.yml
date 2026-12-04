@@ -1,0 +1,6 @@
+agent_guard:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: "{{ env_var('GUARD_DB', 'guard.duckdb') }}"

@@ -1,0 +1,14 @@
+name: agent_guard
+version: "0.1"
+profile: agent_guard
+model-paths: [models]
+seed-paths: [seeds]
+test-paths: [tests]
+vars:
+  as_of: "2026-12-01"
+  stale_days: 90
+  unused_days: 30
+models:
+  agent_guard:
+    staging: { +materialized: view }
+    marts: { +materialized: table }
