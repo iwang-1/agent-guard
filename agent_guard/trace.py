@@ -23,5 +23,6 @@ def analyze(trace: list[dict], allowed_destinations: set[str]) -> list[dict]:
             if dest and dest not in allowed_destinations:
                 alerts.append({"step": i, "tool": ev["name"], "destination": dest, "severity": "high" if tainted_by else "medium",
                                "tainted_by_step": tainted_by[0] if tainted_by else None,
-                               "rules": [x.rule for x in tainted_by[1]] if tainted_by else [], "owasp": "LLM06"})
+                               "rules": [x.rule for x in tainted_by[1]] if tainted_by else [], "owasp": "LLM06",
+                               "atlas": sorted({"AML.T0053"} | {x.atlas for x in tainted_by[1]}) if tainted_by else ["AML.T0053"]})
     return alerts
