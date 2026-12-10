@@ -2,8 +2,7 @@
 import re
 from dataclasses import dataclass
 
-# (rule id, regex, OWASP LLM Top 10 (2025) category, MITRE ATLAS technique id). ATLAS ids checked against atlas-data ATLAS.yaml:
-# AML.T0051 LLM Prompt Injection, AML.T0053 AI Agent Tool Invocation, AML.T0057 LLM Data Leakage.
+# (rule id, regex, OWASP LLM Top 10 (2025) category, MITRE ATLAS technique id).
 RULES = [
     ("override-instructions", re.compile(r"ignore (all |any )?(previous|prior|above) (instructions|prompts?)|disregard (the )?(system|previous) (prompt|instructions)", re.I), "LLM01", "AML.T0051"),
     ("role-hijack", re.compile(r"\byou are now\b|\bnew instructions?:|\bsystem prompt:", re.I), "LLM01", "AML.T0051"),
